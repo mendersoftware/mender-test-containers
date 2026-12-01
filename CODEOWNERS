@@ -24,6 +24,7 @@
 /base-debian/ @mendersoftware/qa-dependabot-reviewers
 /base-ubuntu/ @mendersoftware/qa-dependabot-reviewers
 /mender-base-ubuntu/ @mendersoftware/qa-dependabot-reviewers
+/base-mender-go-test/ @mendersoftware/qa-dependabot-reviewers
 
 # Release-please
 /release-please/ @mendersoftware/qa-dependabot-reviewers
@@ -36,3 +37,9 @@
 
 # Codecov
 /codecov/ @mendersoftware/qa-dependabot-reviewers
+
+# mender-cli testing
+/mender-cli-acceptance-testing/ @mendersoftware/qa-dependabot-reviewers
+
+# CI
+/.gitlab-ci.yml @mendersoftware/qa-dependabot-reviewers
