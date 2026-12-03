@@ -1,6 +1,6 @@
 FROM ubuntu:26.04
 
-ARG QEMU_VERSION="11.0.3"
+ARG QEMU_VERSION="11.1.4"
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV PIP_BREAK_SYSTEM_PACKAGES=1
@@ -25,14 +25,12 @@ RUN apt-get install -yyq wget && \
 RUN update-alternatives --set sudo /usr/bin/sudo.ws
 
 # QA-1690: qemu >= 8.2.1 breaks buffered writes to the emulated NOR flash,
-# turning the UBIFS data partition read-only on vexpress-qemu-flash. Build the
-# current release with a one-line fix (see the patch file) into /usr/local/bin.
-COPY qemu-pflash-count0-fix.patch /tmp/
+# turning the UBIFS data partition read-only on vexpress-qemu-flash. Fixed in
+# 11.1.4, which Ubuntu 26.04 does not ship, so build it into /usr/local/bin.
 RUN apt-get install -yq ninja-build pkg-config libglib2.0-dev libpixman-1-dev \
         libslirp-dev libfdt-dev python3-venv && \
     wget -qO- https://download.qemu.org/qemu-${QEMU_VERSION}.tar.xz | tar xJ && \
     cd qemu-${QEMU_VERSION} && \
-    patch -p1 --fuzz=0 < /tmp/qemu-pflash-count0-fix.patch && \
     ./configure --target-list=arm-softmmu --enable-slirp --disable-docs --disable-tools && \
     make -j$(nproc) && make install && \
     cd .. && rm -rf qemu-${QEMU_VERSION}
