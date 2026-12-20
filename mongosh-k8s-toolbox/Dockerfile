@@ -3,7 +3,7 @@ LABEL REFRESHED_AT=20260717
 # image used inside Gitlab CICD Pipelines and by the staging-db-cleanup k8s cronjob
 
 # Application list
-ARG KUBECTL_VERSION=1.37.3
+ARG KUBECTL_VERSION=1.38.0
 ARG MONGOSH_VERSION=2.14.4
 
 # env
