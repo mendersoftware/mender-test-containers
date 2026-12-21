@@ -1,4 +1,4 @@
-FROM ubuntu:noble-20261120.1
+FROM ubuntu:noble-20261214
 
 LABEL REFRESHED_AT=20260211
 
